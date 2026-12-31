@@ -156,7 +156,7 @@ val openYoutube = Intent(
     Intent.ACTION_VIEW,
     android.net.Uri.parse("https://www.youtube.com")
 )
-
+openYoutube.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 startActivity(openYoutube)  
             }
 
