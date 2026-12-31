@@ -203,7 +203,16 @@ private fun handleCommand(command: String) {
             speak("ক্যামেরা খুলে দিচ্ছি।")
             startActivity(intent)
         }
+text.contains("time") ||
+text.contains("সময়") ||
+text.contains("সময়") -> {
+    val currentTime = java.text.SimpleDateFormat(
+        "hh:mm a",
+        Locale.getDefault()
+    ).format(java.util.Date())
 
+    speak("এখন সময় $currentTime")
+}
         else -> {
             speak("তোমার কথা বুঝতে পারিনি।")
         }
