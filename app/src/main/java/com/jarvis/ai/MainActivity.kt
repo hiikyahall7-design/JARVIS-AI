@@ -143,28 +143,72 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun handleCommand(command: String) {
-        val text = command.lowercase(Locale.ROOT)
+private fun handleCommand(command: String) {
+    val text = command.lowercase(Locale.ROOT)
 
-        when {
-            text.contains("youtube") ||
-            text.contains("ইউটিউব") -> {
+    fun openApp(packageName: String, appName: String) {
+        val launchIntent =
+            packageManager.getLaunchIntentForPackage(packageName)
 
-              speak("ঠিক আছে, ইউটিউব খুলে দিচ্ছি।")
-
-val openYoutube = Intent(
-    Intent.ACTION_VIEW,
-    android.net.Uri.parse("https://www.youtube.com")
-)
-openYoutube.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-startActivity(openYoutube)  
-            }
-
-            else -> {
-                speak("তোমার কথা শুনেছি।")
-            }
+        if (launchIntent != null) {
+            speak("$appName খুলে দিচ্ছি।")
+            launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            startActivity(launchIntent)
+        } else {
+            speak("$appName পাওয়া যাচ্ছে না।")
         }
     }
+
+    when {
+        text.contains("youtube") || text.contains("ইউটিউব") -> {
+            val intent = Intent(
+                Intent.ACTION_VIEW,
+                android.net.Uri.parse("https://www.youtube.com")
+            )
+            speak("ইউটিউব খুলে দিচ্ছি।")
+            startActivity(intent)
+        }
+
+        text.contains("google") || text.contains("গুগল") -> {
+            val intent = Intent(
+                Intent.ACTION_VIEW,
+                android.net.Uri.parse("https://www.google.com")
+            )
+            speak("গুগল খুলে দিচ্ছি।")
+            startActivity(intent)
+        }
+
+        text.contains("chrome") || text.contains("ক্রোম") -> {
+            openApp("com.android.chrome", "Chrome")
+        }
+
+        text.contains("whatsapp") || text.contains("হোয়াটসঅ্যাপ") -> {
+            openApp("com.whatsapp", "WhatsApp")
+        }
+
+        text.contains("play store") || text.contains("প্লে স্টোর") -> {
+            openApp("com.android.vending", "Play Store")
+        }
+
+        text.contains("free fire max") -> {
+            openApp("com.dts.freefiremax", "Free Fire MAX")
+        }
+
+        text.contains("free fire") || text.contains("ফ্রি ফায়ার") -> {
+            openApp("com.dts.freefireth", "Free Fire")
+        }
+
+        text.contains("camera") || text.contains("ক্যামেরা") -> {
+            val intent = Intent("android.media.action.IMAGE_CAPTURE")
+            speak("ক্যামেরা খুলে দিচ্ছি।")
+            startActivity(intent)
+        }
+
+        else -> {
+            speak("তোমার কথা বুঝতে পারিনি।")
+        }
+    }
+}
 
     private fun startListening() {
         val recognizer = speechRecognizer ?: return
