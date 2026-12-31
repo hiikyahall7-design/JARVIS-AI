@@ -150,17 +150,14 @@ class MainActivity : ComponentActivity() {
             text.contains("youtube") ||
             text.contains("ইউটিউব") -> {
 
-                val launchIntent =
-                    packageManager.getLaunchIntentForPackage(
-                        "com.google.android.youtube"
-                    )
+              speak("ঠিক আছে, ইউটিউব খুলে দিচ্ছি।")
 
-                if (launchIntent != null) {
-                    speak("ঠিক আছে, ইউটিউব খুলে দিচ্ছি।")
-                    startActivity(launchIntent)
-                } else {
-                    speak("ইউটিউব পাওয়া যাচ্ছে না।")
-                }
+val openYoutube = Intent(
+    Intent.ACTION_VIEW,
+    android.net.Uri.parse("https://www.youtube.com")
+)
+
+startActivity(openYoutube)  
             }
 
             else -> {
