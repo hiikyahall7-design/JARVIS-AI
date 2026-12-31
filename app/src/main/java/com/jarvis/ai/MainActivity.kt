@@ -195,7 +195,7 @@ private fun handleCommand(command: String) {
         }
 
         text.contains("free fire") || text.contains("ফ্রি ফায়ার") -> {
-            openApp("com.dts.freefireth", "Free Fire")
+            openApp("com.garena.game.ffi", "Free Fire India")
         }
 
         text.contains("camera") || text.contains("ক্যামেরা") -> {
