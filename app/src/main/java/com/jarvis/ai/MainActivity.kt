@@ -47,7 +47,8 @@ class MainActivity : ComponentActivity() {
         }
 
         if (SpeechRecognizer.isRecognitionAvailable(this)) {
-            speechRecognizer = SpeechRecognizer.createSpeechRecognizer(this)
+            speechRecognizer =
+                SpeechRecognizer.createSpeechRecognizer(this)
 
             speechRecognizer?.setRecognitionListener(
                 object : RecognitionListener {
@@ -59,9 +60,7 @@ class MainActivity : ComponentActivity() {
                     override fun onBeginningOfSpeech() {}
                     override fun onRmsChanged(rmsdB: Float) {}
                     override fun onBufferReceived(buffer: ByteArray?) {}
-                    override fun onEndOfSpeech() {
-                        status = "কমান্ড বুঝছি..."
-                    }
+                    override fun onEndOfSpeech() {}
 
                     override fun onError(error: Int) {
                         status = "আবার চেষ্টা করো।"
@@ -73,41 +72,10 @@ class MainActivity : ComponentActivity() {
                         )
 
                         val command = matches?.firstOrNull() ?: ""
-
                         heardText = command
-                        status = "কমান্ড পাওয়া গেছে।"
 
-                        if (command.isNotBlank()) {
-                            speak("তোমার কথা শুনেছি।")
-                        }
-                    
-if (command.isNotBlank()) {
-
-    val text = command.lowercase()
-
-    when {
-        text.contains("youtube") ||
-        text.contains("ইউটিউব") -> {
-
-            val launchIntent =
-                packageManager.getLaunchIntentForPackage(
-                    "com.google.android.youtube"
-                )
-
-            if (launchIntent != null) {
-                speak("ঠিক আছে, ইউটিউব খুলে দিচ্ছি।")
-                startActivity(launchIntent)
-            } else {
-                speak("ইউটিউব পাওয়া যাচ্ছে না।")
-            }
-        }
-
-        else -> {
-            speak("তোমার কথা শুনেছি।")
-        }
-    }
-}
-
+                        handleCommand(command)
+                    }
 
                     override fun onPartialResults(
                         partialResults: Bundle?
@@ -126,8 +94,7 @@ if (command.isNotBlank()) {
         setContent {
             MaterialTheme {
                 Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colorScheme.background
+                    modifier = Modifier.fillMaxSize()
                 ) {
                     Column(
                         modifier = Modifier
@@ -137,20 +104,17 @@ if (command.isNotBlank()) {
                         verticalArrangement = Arrangement.Center
                     ) {
                         Text(
-                            text = "JARVIS AI",
+                            "JARVIS AI",
                             style = MaterialTheme.typography.headlineLarge
                         )
 
                         Spacer(modifier = Modifier.height(25.dp))
 
-                        Text(text = status)
+                        Text(status)
 
                         Spacer(modifier = Modifier.height(20.dp))
 
-                        Text(
-                            text = heardText,
-                            style = MaterialTheme.typography.bodyLarge
-                        )
+                        Text(heardText)
 
                         Spacer(modifier = Modifier.height(30.dp))
 
@@ -175,6 +139,32 @@ if (command.isNotBlank()) {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    private fun handleCommand(command: String) {
+        val text = command.lowercase(Locale.ROOT)
+
+        when {
+            text.contains("youtube") ||
+            text.contains("ইউটিউব") -> {
+
+                val launchIntent =
+                    packageManager.getLaunchIntentForPackage(
+                        "com.google.android.youtube"
+                    )
+
+                if (launchIntent != null) {
+                    speak("ঠিক আছে, ইউটিউব খুলে দিচ্ছি।")
+                    startActivity(launchIntent)
+                } else {
+                    speak("ইউটিউব পাওয়া যাচ্ছে না।")
+                }
+            }
+
+            else -> {
+                speak("তোমার কথা শুনেছি।")
             }
         }
     }
