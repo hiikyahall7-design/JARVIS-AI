@@ -80,7 +80,34 @@ class MainActivity : ComponentActivity() {
                         if (command.isNotBlank()) {
                             speak("তোমার কথা শুনেছি।")
                         }
-                    }
+                    
+if (command.isNotBlank()) {
+
+    val text = command.lowercase()
+
+    when {
+        text.contains("youtube") ||
+        text.contains("ইউটিউব") -> {
+
+            val launchIntent =
+                packageManager.getLaunchIntentForPackage(
+                    "com.google.android.youtube"
+                )
+
+            if (launchIntent != null) {
+                speak("ঠিক আছে, ইউটিউব খুলে দিচ্ছি।")
+                startActivity(launchIntent)
+            } else {
+                speak("ইউটিউব পাওয়া যাচ্ছে না।")
+            }
+        }
+
+        else -> {
+            speak("তোমার কথা শুনেছি।")
+        }
+    }
+}
+
 
                     override fun onPartialResults(
                         partialResults: Bundle?
